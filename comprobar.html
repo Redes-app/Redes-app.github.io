@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comprobar La Varada</title>
+<body style="font:15px system-ui;padding:14px;max-width:640px;margin:auto">
+<h2>Comprobar archivos</h2><p id="r">Comprobando…</p><div id="m"></div>
+<script type="module">
+const L=["assets/avisos-worker.js", "js/api/adapters/appsScript.js", "js/api/api.js", "js/config.js", "js/public/app.js", "js/public/area.js", "js/public/avisos.js", "js/public/baja.js", "js/public/bebidas.js", "js/public/cancelar.js", "js/public/carta.js", "js/public/cartas.js", "js/public/chef.js", "js/public/compartir.js", "js/public/componentes.js", "js/public/estado.js", "js/public/galeria.js", "js/public/horarios.js", "js/public/info.js", "js/public/inicio.js", "js/public/menus.js", "js/public/miReserva.js", "js/public/pase.js", "js/public/perfil.js", "js/public/preguntas.js", "js/public/privacidad.js", "js/public/reservar.js", "js/public/secciones.js", "js/public/suplementos.js", "js/public/tarjeta.js", "js/public/traductor.js", "js/shared/alergenos.js", "js/shared/banderas.js", "js/shared/bebidas.js", "js/shared/carta.js", "js/shared/diccionario.js", "js/shared/dom.js", "js/shared/estadisticas.js", "js/shared/excel.js", "js/shared/excelEscribir.js", "js/shared/exportarCartas.js", "js/shared/fechas.js", "js/shared/formato.js", "js/shared/horarios.js", "js/shared/iconos.js", "js/shared/iconosAlergenos.js", "js/shared/idiomas.js", "js/shared/importarBebidas.js", "js/shared/importarCarta.js", "js/shared/legal.js", "js/shared/marca.js", "js/shared/menu.js", "js/shared/modulosInicio.js", "js/shared/pdf.js", "js/shared/pwa.js", "js/shared/qr.js", "js/shared/subir.js", "js/shared/tarjeta.js", "js/shared/version.js", "js/vendor/qrcode.js", "sw.js"];
+const m=document.getElementById('m'),r=document.getElementById('r');let mal=0;
+const p=t=>{const d=document.createElement('p');d.textContent=t;d.style.color='#b00';m.append(d)};
+for(const f of L){
+  try{const x=await fetch('/'+f,{cache:'no-store'});if(!x.ok){mal++;p('❌ '+f+' → HTTP '+x.status);continue}
+    const ct=x.headers.get('content-type')||'';if(!/javascript|ecmascript/.test(ct)){mal++;p('❌ '+f+' → tipo '+ct)}}
+  catch(e){mal++;p('❌ '+f+' → no se pudo descargar ('+e.message+')')}
+}
+r.textContent=mal?('Hay '+mal+' archivo(s) con problema. Haz una captura de esta pantalla.'):'✅ Los '+L.length+' archivos se descargan bien.';
+if(!mal){try{await import('/js/public/app.js');r.textContent+=' ✅ La app arranca.'}catch(e){p('❌ La app no arranca: '+e.message)}}
+</script>
